@@ -3,15 +3,19 @@
 
 void ShippingAndDiscount(void);
 void DateComparison(void);
+void FourValuePatterns(void);
+void CheckCalendarValidity(void);
 
 #define STANDARD 12.99
 #define EXPRESS 24.99
 
 int main(void) {
     //ShippingAndDiscount();
-    DateComparison();
+    //DateComparison();
+    //FourValuePatterns();
+    CheckCalendarValidity();
 
-
+    
     return 0;
 }
 
@@ -63,4 +67,51 @@ void DateComparison(void) {
     if(year1 < year2 || (year1 == year2 && ((month1 < month2) || (month1 == month2 && day1 < day2)))) puts("SECOND LATER");
     else if (year1 == year2 && month1 == month2 && day1 == day2) puts("EQUAL");
     else puts("SECOND EARLIER");
+}
+
+void FourValuePatterns(void) {
+    int a = 0,b = 0,c = 0,d = 0;
+    printf("Enter 4 integers (a b c d): ");
+    scanf("%d %d %d %d", &a, &b, &c, &d);
+    if((a == b) && (b == c) && (c == d)) {
+        puts("ALL FOUR");
+    }
+    else if (((a == b) && (b == c) && (c != d)) || ((a == b) && (b == d) && (b != c)) || ((a == c) && (c == d) && (a != b)) || ((b == c) && (c == d) && (a != b))) {
+        puts("THREE OF A KIND");
+    }
+    else if (((a == b) && (c == d)) || ((a == c) && (b == d))) {
+        puts("TWO PAIRS");
+    }
+    else if((a == b) || (b == c) || (c == d) || (a == d)) {
+        puts("ONE PAIR");
+    }
+    else {
+        puts("ALL DISTINCT");
+    }
+}
+
+void CheckCalendarValidity(void) {
+    printf("Enter date: ");
+    int day, month,year;
+    int maxDay = 0;
+    if(scanf("%d %d %d", &day, &month, &year) != 3 || day > 31 || day < 1 || month > 12 || month < 1){
+        puts("Invalid date");
+        return;
+    }
+
+    if(month == 2) {    
+        if((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) 
+            maxDay = 29;
+        else maxDay = 28;
+    }
+    else if((month < 8 && month%2 == 0) || (month >= 8 && month % 2 == 1)) {
+        maxDay = 30;
+    }
+    else maxDay = 31;
+
+    if(day > maxDay) {
+        puts("Invalid date");
+        return;
+    }
+    puts("Valid date");
 }
