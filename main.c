@@ -5,6 +5,7 @@ void ShippingAndDiscount(void);
 void DateComparison(void);
 void FourValuePatterns(void);
 void CheckCalendarValidity(void);
+void SmallCalculator(void);
 
 #define STANDARD 12.99
 #define EXPRESS 24.99
@@ -13,7 +14,8 @@ int main(void) {
     //ShippingAndDiscount();
     //DateComparison();
     //FourValuePatterns();
-    CheckCalendarValidity();
+    SmallCalculator();
+    //CheckCalendarValidity();
 
     
     return 0;
@@ -24,13 +26,13 @@ void ShippingAndDiscount(void) {
     char shippingType = 'S';
     double totalCost = 0;
     printf("Enter order amount and shipping type (d s): ");
-    scanf("%f %c", &orderValue, &shippingType);
+    if (scanf("%f %c", &orderValue, &shippingType) != 2) {
+    puts("Invalid input");
+    return;
+}
 
     if(orderValue < 0) {
         printf("Order value cannot be negative");
-    }
-    else if(shippingType != 'S' && shippingType != 'E') {
-        printf("Chosen shipping type does not exist");
     }
     else {
         if(orderValue >= 200) orderValue *= 0.95;
@@ -43,6 +45,9 @@ void ShippingAndDiscount(void) {
             case 'E':
                 totalCost = orderValue + EXPRESS;
                 break;
+            default:
+                puts("Chosen shipping type does not exist");
+                return;
         }
         printf("Total cost: %.2f\n", totalCost);
     }
@@ -70,24 +75,42 @@ void DateComparison(void) {
 }
 
 void FourValuePatterns(void) {
-    int a = 0,b = 0,c = 0,d = 0;
+    int a, b, c, d;
+
     printf("Enter 4 integers (a b c d): ");
-    scanf("%d %d %d %d", &a, &b, &c, &d);
-    if((a == b) && (b == c) && (c == d)) {
-        puts("ALL FOUR");
+
+    if (scanf("%d %d %d %d", &a, &b, &c, &d) != 4) {
+        puts("Invalid input");
+        return;
     }
-    else if (((a == b) && (b == c) && (c != d)) || ((a == b) && (b == d) && (b != c)) || ((a == c) && (c == d) && (a != b)) || ((b == c) && (c == d) && (a != b))) {
-        puts("THREE OF A KIND");
+
+    int pairs = (a == b) + (a == c) + (a == d)
+              + (b == c) + (b == d) + (c == d);
+
+    switch (pairs) {
+        case 6:
+            puts("ALL FOUR");
+            break;
+        case 3:
+            puts("THREE OF A KIND");
+            break;
+        case 2:
+            puts("TWO PAIRS");
+            break;
+        case 1:
+            puts("ONE PAIR");
+            break;
+        case 0:
+            puts("ALL DISTINCT");
+            break;
     }
-    else if (((a == b) && (c == d)) || ((a == c) && (b == d))) {
-        puts("TWO PAIRS");
-    }
-    else if((a == b) || (b == c) || (c == d) || (a == d)) {
-        puts("ONE PAIR");
-    }
-    else {
-        puts("ALL DISTINCT");
-    }
+}
+
+void SmallCalculator(void) {
+    printf("Enter operator character: ");
+    char operator = ' ';
+    scanf(" %c", operator);
+    if (strchr("+-*/", operator) != NULL);
 }
 
 void CheckCalendarValidity(void) {
